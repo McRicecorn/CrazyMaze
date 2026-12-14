@@ -84,16 +84,22 @@ function main() {
     createEckpunkte();
     createEckpunkte();
     eckpunkte[1].position.set(8, 0, 0);
-    eckpunkte[1].rotation.y = 4.71;
+    eckpunkte[1].rotation.y = 4.71; //links oben 
     eckpunkte[2].position.set(0, 0, 8);
-    eckpunkte[2].rotation.y = 1.57;
+    eckpunkte[2].rotation.y = 1.57; //rechts unten
     eckpunkte[3].position.set(8, 0, 8);
-    eckpunkte[3].rotation.y = 3.14;
+    eckpunkte[3].rotation.y = 3.14; //rechts oben
     scene.add(...eckpunkte);
     
 
     //erstellen der Wandteile
-    
+    //immer 1,2,3 oder 4 entfernen oder 1 und 2 
+    createEckpunkte();
+    eckpunkte[4].position.set(5, 0, 0);
+    eckpunkte[4].rotation.y = 4.71; 
+    eckpunkte[4].remove(eckpunkte[4].children[1]);
+
+    scene.add(eckpunkte[4]);
 
 
 
