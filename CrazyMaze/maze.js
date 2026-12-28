@@ -13,14 +13,14 @@ function main() {
     const angleOfView = 40;
     const aspectRatio = canvas.clientWidth / canvas.clientHeight;
     const nearPlane = 0.1;
-    const farPlane = 100;
+    const farPlane = 1000;
     const camera = new THREE.PerspectiveCamera(
         angleOfView,
         aspectRatio,
         nearPlane,
         farPlane
     ); 
-    camera.position.set(-1, 50, 0);
+    camera.position.set(0, 50, 0); 
 
     var stats = initStats();
    
@@ -52,9 +52,7 @@ function main() {
     
     
     
-    var eckpunkte = [];
-    
-    function createEckpunkte() {
+    function createEckpunkte(richtung) {
         var cubes = [];
         for (let i = 0; i < 6; i++) {
             var cubeMaterial = createCube();
@@ -73,114 +71,111 @@ function main() {
         for (let i = 0; i < cubes.length; i++) {
             cubeGroup.add(cubes[i]);
         }
-
-        eckpunkte.push(cubeGroup);
+        if (richtung =='linksOben'){
+                    cubeGroup.rotation.y =4.71;
+                }
+        if (richtung =='rechtsOben'){
+                    cubeGroup.rotation.y =3.14;
+                }
+        if (richtung =='rechtsUnten'){
+                    cubeGroup.rotation.y =1.57;
+                }
+        
+        
+        return cubeGroup;
+        
 
     }
-    //3x3 und das 3x3
-    //erstellen der Eckpunkte des Labyrinths
-    createEckpunkte();
-    createEckpunkte();
-    createEckpunkte();
-    createEckpunkte();
-    eckpunkte[0].position.set(0, 0, 0);
-    eckpunkte[1].position.set(18, 0, 0);
-    eckpunkte[1].rotation.y = 4.71; //links oben 
-    eckpunkte[2].position.set(0, 0, 18);
-    eckpunkte[2].rotation.y = 1.57; //rechts unten
-    eckpunkte[3].position.set(18, 0, 18);
-    eckpunkte[3].rotation.y = 3.14; //rechts oben
-    scene.add(...eckpunkte);
     
 
     //erstellen der Wandteile
     
     function createT(richtung ) {
-        createEckpunkte();
+        var gruppe = createEckpunkte();
 
-        eckpunkte[eckpunkte.length - 1].remove(eckpunkte[eckpunkte.length - 1].children[1]); // Entfernt die erste Box
+        gruppe.remove(gruppe.children[1]); // Entfernt die erste Box
         if(richtung == "links"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 4.71; //links oben
+            gruppe.rotation.y = 4.71; //links oben
         }
         if(richtung == "oben"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 3.14; //rechts unten
+            gruppe.rotation.y = 3.14; //rechts unten
         }
         if(richtung == "rechts"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 1.57; //rechts oben
+            gruppe.rotation.y = 1.57; //rechts oben
         }
 
-        return eckpunkte[eckpunkte.length - 1];
+        return gruppe;
+
+    }
+    function createI(richtung){
+        var gruppeI = createEckpunkte();
+        gruppeI.remove(gruppeI.children[1]); // Entfernt die erste Box
+        var cube = createCube();
+        cube.position.set(1, 1, 0); // Setzt die Position des Würfels
+      
+        gruppeI.add(cube);
+        if (richtung == 'links' || richtung =='rechts'){
+            gruppeI.rotation.y = 1.57; //links oben
+
+        }
+        if (richtung == 'oben' || richtung =='unten'){
+
+        }         
+
+              
+        return gruppeI;
 
     }
 
     function createN(charakter){
-        createEckpunkte();    
-        eckpunkte[eckpunkte.length - 1].remove(eckpunkte[eckpunkte.length - 1].children[3]); // Entfernt die erste Box
+        var gruppeN = createEckpunkte();    
+        gruppeN.remove(gruppeN.children[3]); // Entfernt die erste Box
 
         if(charakter == "links"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 4.71; //links oben
+            gruppeN.rotation.y = 4.71; //links oben
         }
         if(charakter == "oben"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 3.14; //rechts unten
+            gruppeN.rotation.y = 3.14; //rechts unten
         }
         if(charakter == "unten"){
         }
         if(charakter == "rechts"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 1.57; //rechts oben
+            gruppeN.rotation.y = 1.57; //rechts oben
         }
 
-        return eckpunkte[eckpunkte.length - 1];
+        return gruppeN;
 
     }
     function createU(charakter){
-        createEckpunkte();    
+        var gruppeU =createEckpunkte();    
         var cube = createCube();
         cube.position.set(1, 1, 0); // Setzt die Position des Würfels
-        eckpunkte[eckpunkte.length - 1].add(cube); 
+        gruppeU.add(cube); 
 
         if(charakter == "links"){
         }
         if(charakter == "oben"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 4.71; //rechts unten
+            gruppeU.rotation.y = 4.71; //rechts unten
         }
         if(charakter == "unten"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 1.57; //rechts oben
+            gruppeU.rotation.y = 1.57; //rechts oben
         }
         if(charakter == "rechts"){
-            eckpunkte[eckpunkte.length - 1].rotation.y = 3.14; //rechts oben
+            gruppeU.rotation.y = 3.14; //rechts oben
         }
 
-        return eckpunkte[eckpunkte.length - 1];
+        return gruppeU;
 
     }
     function createXFree(){
-        createEckpunkte();    
-        eckpunkte[eckpunkte.length - 1].remove(eckpunkte[eckpunkte.length - 1].children[2]); // Entfernt die zweite Box
-        eckpunkte[eckpunkte.length - 1].remove(eckpunkte[eckpunkte.length - 1].children[1]); // Entfernt die dritte Box
-        return eckpunkte[eckpunkte.length - 1];
+        var gruppeX = createEckpunkte();    
+        gruppeX.remove(gruppeX.children[2]); // Entfernt die zweite Box
+        gruppeX.remove(gruppeX.children[1]); // Entfernt die dritte Box
+        return gruppeX;
 
     }
     
-    /*
-    const leftLine = createcubeLine();
-    leftLine.position.set(2, 1, -1);
-    scene.add(leftLine);
-
-    const rightLine = createcubeLine();
-    rightLine.position.set(2, 1, 19);
-    scene.add(rightLine);
-
-    const topLine = createcubeLine();
-    topLine.rotation.y = 1.57;
-    topLine.position.set(19, 1, 16);
-    scene.add(topLine);
-
-    const bottomLine = createcubeLine();
-    bottomLine.rotation.y = 1.57;
-    bottomLine.position.set(-1, 1, 16);
-    scene.add(bottomLine);  
-                  
-    */        
+  
    function zufallsRichtung() {
     return richtungen[Math.floor(Math.random() * richtungen.length)];
 }
@@ -190,57 +185,103 @@ function zufallsTeil(richtung) {
     return teil(richtung);      
 }                     
     const richtungen = ["links", "oben", "unten", "rechts"];
-    const teile = [createT, createU, createN];
-    const labyrinth = [
-    [zufallsTeil("links"),zufallsTeil("links"),zufallsTeil("links"),zufallsTeil("links"),zufallsTeil("links")],
-    [createN("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), createN('oben')],
-    [createN("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), createN('oben')],
-    [createU("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), createU('oben')],
-    [createT("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), createT('oben')],
-    [createU("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), createT('oben')],
-    [zufallsTeil("rechts"),zufallsTeil("rechts"),zufallsTeil("rechts"),zufallsTeil("rechts"),zufallsTeil("rechts")],
+    const teile = [createT, createU, createN, createI];    
+    const labyrinth = [       
+    [createEckpunkte() ,zufallsTeil("links"),zufallsTeil("links"),zufallsTeil("links"),zufallsTeil("links"),zufallsTeil("links"),createEckpunkte('linksOben')],
+    [zufallsTeil("unten"),createXFree(),zufallsTeil(zufallsRichtung()),createXFree(),zufallsTeil(zufallsRichtung()), createXFree(), zufallsTeil('oben')],
+    [zufallsTeil("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), zufallsTeil('oben')],
+    [zufallsTeil("unten"),createXFree(),zufallsTeil(zufallsRichtung()),createXFree(),zufallsTeil(zufallsRichtung()), createXFree(), zufallsTeil('oben')],
+    [zufallsTeil("unten"),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()),zufallsTeil(zufallsRichtung()), zufallsTeil(zufallsRichtung()), zufallsTeil('oben')],
+    [zufallsTeil("unten"),createXFree(),zufallsTeil(zufallsRichtung()),createXFree(),zufallsTeil(zufallsRichtung()), createXFree(), zufallsTeil('oben')],
+    [createEckpunkte('rechtsUnten') ,zufallsTeil("rechts"),zufallsTeil("rechts"),zufallsTeil("rechts"),zufallsTeil("rechts"),zufallsTeil("rechts"),createEckpunkte('rechtsOben')],
 ];
-    //reihe0     
-    for (let i = 0; i < labyrinth[0].length; i++) {
-        labyrinth[0][i].position.set(i * 3 +3, 0, 0);
-        scene.add(labyrinth[0][i]);
-    }   
-    
 
-            //reihe1
-    for (let i = 0; i < labyrinth[1].length; i++) {
-        labyrinth[1][i].position.set(i * 3 , 0, 3);
-        scene.add(labyrinth[1][i]);
-    }
-    //reihe2
-    for (let i = 0; i < labyrinth[2].length; i++) {
-        labyrinth[2][i].position.set(i * 3 , 0, 6);
-        scene.add(labyrinth[2][i]);
-    }
-    //reihe3
-    for (let i = 0; i < labyrinth[3].length; i++) {
-        labyrinth[3][i].position.set(i * 3 , 0, 9);
-        scene.add(labyrinth[3][i]);
-    }
-    //reihe4
-    for (let i = 0; i < labyrinth[4].length; i++) {
-        labyrinth[4][i].position.set(i * 3 , 0, 12);
-        scene.add(labyrinth[4][i]);
-    }
-    //reihe5
-    for (let i = 0; i < labyrinth[5].length; i++) {
-        labyrinth[5][i].position.set(i * 3 , 0, 15);
-        scene.add(labyrinth[5][i]);
-    }
-    //reihe6
-    for (let i = 0; i < labyrinth[6].length; i++) {
-        labyrinth[6][i].position.set(i * 3 +3, 0, 18);
-        scene.add(labyrinth[6][i]);
-    }
-    
-                                                               
+    function moveMaze(spalte,richtung){
+        var newPart;
 
+        if(richtung =='l'){
+            newPart= zufallsTeil("unten");
+            newPart.position.set(labyrinth[spalte][0].position.x -3, labyrinth[spalte][0].position.y, labyrinth[spalte][0].position.z)
+            scene.add(newPart);
+            for(let k = 0; k< labyrinth[spalte].length;k++){
+            labyrinth[spalte][k].position.x += 3;
+            }            
+            newPart.position.x +=3;              
+            labyrinth[spalte].unshift(newPart);
+            const removed = labyrinth[spalte].pop();    
+            scene.remove(removed);                   
+       
+        }
+
+        else if (richtung == 'o'){
+    
+            newPart= zufallsTeil("links");
+            newPart.position.set(labyrinth[0][spalte].position.x , labyrinth[0][spalte].position.y, labyrinth[0][spalte].position.z-3)
+            scene.add(newPart);
+
+            for(let k = 0; k< labyrinth[spalte].length;k++){
+                        labyrinth[k][spalte].position.z += 3;
+                    }
+            newPart.position.z +=3;
+            scene.remove(labyrinth[labyrinth[0].length-1][spalte]);
+        
+            var removed = labyrinth[0].splice(spalte,1,newPart)[0];
+
+            for(let k = 1; k< labyrinth[0].length;k++){
+                removed = labyrinth[k].splice(spalte,1,removed)[0];
+
+
+               }
+            
+             
+
+        }
+        else {
+            return false;
+        }
+
+        
+    }
+   
+    //Create Maze
+
+    for(let o = 0; o< labyrinth[0].length; o++){
+         const reihe = new THREE.Group();        for (let i = 0; i < labyrinth[0].length; i++) {
+            labyrinth[o][i].position.set(i * 3 , 0, o*3);
+            scene.add(labyrinth[o][i]);
+            
+        }
+
+
+    }     
+        
+
+
+
+    
+    
+    var chan = createI();
+    chan.position.set(-4,0,6);
+    chan.rotation.y = 1.57
+    scene.add(chan);
+
+
+    var ch = createI();
+    ch.position.set(-4,0,12);
+    scene.add(ch);
+
+    var c = createI();
+    c.position.set(12,0,-4);
+    scene.add(c);
                             
+    var change = createI();
+    change.position.set(6,0,-4);
+    
+    scene.add(change);
+                 
+    moveMaze(2,'o');
+
+    
 
     // Create the upright plane
     const planeWidth = 256;
@@ -295,7 +336,7 @@ function zufallsTeil(richtung) {
     scene.add(light.target);
 
     const ambientColor = 0xffffff;
-    const ambientIntensity = 0.2;
+    const ambientIntensity = 1.0;
     const ambientLight = new THREE.AmbientLight(ambientColor, ambientIntensity);
     ambientLight.castShadow = true;
     scene.add(ambientLight);
@@ -307,14 +348,20 @@ function zufallsTeil(richtung) {
     var trackballControls = initTrackballControls(camera, gl);
     var clock = new THREE.Clock();
 
-    var controls = new function () {
+    var control = new function () {
             this.rotY1 = 0;
             this.rotZ1 = 0;
             this.rotZ2 = 0;
             this.rotZ3 = 0;
         };
 
+    var gui = new dat.GUI();
     
+   
+    gui.add(control, 'rotY1', -2, 2 * Math.PI);
+    gui.add(control, 'rotZ1', -2, 2 * Math.PI);
+    gui.add(control, 'rotZ2', -2, 2 * Math.PI);
+    gui.add(control, 'rotZ3', -2, 2 * Math.PI);
 
     
    
@@ -329,7 +376,11 @@ function zufallsTeil(richtung) {
             camera.aspect = canvas.clientWidth / canvas.clientHeight;
             camera.updateProjectionMatrix();
         }
-       
+        for (let p=1;p<labyrinth[1].length-1;p++){
+            for(let k = 1; k<labyrinth[p].length-1;k++){
+                labyrinth[p][k].rotation.y = control.rotY1;
+            }
+        }
 
         
 
